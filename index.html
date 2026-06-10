@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudySprint is a student productivity companion prototype that combines task planning, focus sessions, and reflection to help students study with more clarity." />
+  <title>StudySprint — Student Task & Pomodoro Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to app</a>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark">SS</span><span>StudySprint</span></div>
+      <div class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#app">Prototype</a>
+        <a href="#case-study">Case Study</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Student Productivity · Focus System</p>
+        <h1>Plan tasks, start focus, finish with clarity.</h1>
+        <p>
+          StudySprint helps students break study goals into manageable tasks, run focused Pomodoro-style sessions, and reflect on progress after each sprint.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#app">Try Prototype</a>
+          <a class="button secondary" href="#case-study">View Case Study</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="device">
+          <div class="device-notch"></div>
+          <div class="timer-preview">25:00</div>
+          <div class="mini-task done">Review database notes</div>
+          <div class="mini-task">Finish UML diagram</div>
+          <div class="mini-task">Practice JavaScript</div>
+        </div>
+        <div class="float-card one"><strong>3</strong><span>tasks today</span></div>
+        <div class="float-card two"><strong>Focus</strong><span>sprint mode</span></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="problem" class="section two-column">
+      <div>
+        <p class="eyebrow">The Problem</p>
+        <h2>Students often know what to study, but struggle to start and stay focused.</h2>
+      </div>
+      <div class="text-stack">
+        <p>
+          Academic work can feel overwhelming when tasks, deadlines, distractions, and motivation problems happen at the same time.
+        </p>
+        <p>
+          StudySprint explores a simple workflow: choose one priority task, focus for a short sprint, record progress, and continue with a clearer next step.
+        </p>
+      </div>
+    </section>
+
+    <section id="app" class="section app-shell" aria-labelledby="app-title">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive Prototype</p>
+        <h2 id="app-title">Your study sprint dashboard</h2>
+        <p>Add tasks, choose one focus target, run the timer, and save a reflection.</p>
+      </div>
+
+      <div class="dashboard">
+        <aside class="panel tasks-panel" aria-label="Task planner">
+          <h3>Task Planner</h3>
+          <form id="taskForm" class="task-form">
+            <label for="taskInput">New study task</label>
+            <input id="taskInput" type="text" maxlength="80" placeholder="e.g. Review Laravel routing" required />
+            <div class="form-row">
+              <select id="prioritySelect" aria-label="Task priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button class="button primary" type="submit">Add</button>
+            </div>
+          </form>
+          <div id="taskList" class="task-list"></div>
+        </aside>
+
+        <section class="focus-panel" aria-label="Focus timer">
+          <div class="selected-task">
+            <span>Current Focus</span>
+            <strong id="currentTask">Choose a task to start</strong>
+          </div>
+          <div class="timer-circle">
+            <span id="modeLabel">Focus</span>
+            <strong id="timerDisplay">25:00</strong>
+          </div>
+          <div class="timer-controls">
+            <button id="startPauseBtn" class="button primary">Start</button>
+            <button id="resetTimerBtn" class="button secondary">Reset</button>
+            <button id="completeTaskBtn" class="button success">Complete Task</button>
+          </div>
+          <div class="duration-controls" aria-label="Timer duration presets">
+            <button data-minutes="15">15m</button>
+            <button data-minutes="25" class="active">25m</button>
+            <button data-minutes="45">45m</button>
+          </div>
+          <p id="liveStatus" class="live-status" aria-live="polite">Select a task and start your first sprint.</p>
+        </section>
+
+        <aside class="panel summary-panel" aria-label="Study summary">
+          <h3>Today Summary</h3>
+          <div class="summary-grid">
+            <div class="summary-card"><strong id="completedCount">0</strong><span>completed</span></div>
+            <div class="summary-card"><strong id="sprintCount">0</strong><span>sprints</span></div>
+          </div>
+          <form id="reflectionForm" class="reflection-form">
+            <label for="reflectionText">Sprint reflection</label>
+            <textarea id="reflectionText" rows="4" maxlength="200" placeholder="What did you finish or learn?" required></textarea>
+            <button class="button primary full" type="submit">Save Reflection</button>
+          </form>
+          <div id="reflectionList" class="reflection-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section cards-section">
+      <div class="section-heading narrow">
+        <p class="eyebrow">Product Value</p>
+        <h2>Designed for student momentum</h2>
+      </div>
+      <div class="cards-grid">
+        <article class="info-card"><span class="icon">✓</span><h3>Prioritize</h3><p>Students choose one clear focus target instead of multitasking across many assignments.</p></article>
+        <article class="info-card"><span class="icon">◷</span><h3>Focus</h3><p>Short timed sprints reduce the friction of starting and help maintain concentration.</p></article>
+        <article class="info-card"><span class="icon">✎</span><h3>Reflect</h3><p>Reflection turns each session into learning evidence and a clearer next step.</p></article>
+      </div>
+    </section>
+
+    <section id="case-study" class="section case-study">
+      <p class="eyebrow">Mini Case Study</p>
+      <h2>A simple study workflow for overwhelmed students</h2>
+      <div class="case-grid">
+        <div><h3>Target users</h3><p>Students who manage multiple assignments and need a simple way to start, focus, and track study progress.</p></div>
+        <div><h3>My role</h3><p>Product concept, UI design, frontend development, timer logic, task management, and reflection flow.</p></div>
+        <div><h3>Tech stack</h3><p>HTML, CSS, JavaScript, LocalStorage, responsive UI, and accessible status updates.</p></div>
+        <div><h3>Future improvement</h3><p>Develop as a SwiftUI iOS app with notifications, widgets, calendar sync, focus analytics, and iCloud sync.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by Fajar Kurnia — Software Developer & Digital Enthusiast</p>
+    <p><a href="https://fajar-kurnia.vercel.app/">Portfolio</a> · <a href="https://github.com/fajarkurnia0388">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
